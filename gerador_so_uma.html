@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f0eb">
+  <title>Só Uma</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 35px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f2f0eb;
+      font-family: Arial, sans-serif;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 390px;
+    }
+
+    /* CARTA */
+    .wordgrid {
+      width: 100%;
+      padding: 25px 18px 25px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+
+      background: #fdfdfb;
+      border: 1px solid #deddd8;
+      border-radius: 10px;
+
+      box-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.04),
+        0 12px 28px rgba(0, 0, 0, 0.07);
+    }
+
+    /* CADA LINHA */
+    .word {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 72px;
+      transform: rotate(var(--tilt));
+    }
+
+    /* NÚMEROS FORA DAS CAIXAS */
+    .num {
+      flex: 0 0 28px;
+      text-align: center;
+
+      color: var(--color);
+      font-family: "Oswald", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+
+      -webkit-text-stroke: 1px #282828;
+      paint-order: stroke fill;
+
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    /* CAIXAS DAS PALAVRAS */
+    .word-label {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      min-height: 70px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 7px 10px;
+
+      background: linear-gradient(
+        180deg,
+        #f7f7f4,
+        #eeeeea
+      );
+
+      border: 3px solid var(--color);
+
+      box-shadow:
+        inset 0 0 0 2px #d2d2cc,
+        0 2px 3px rgba(0, 0, 0, 0.16);
+
+      color: #111;
+        font-family: "Oswald", sans-serif;
+        font-size: clamp(27px, 7vw, 34px);
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      line-height: 1.05;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    /* CORES E PEQUENAS INCLINAÇÕES */
+    .word:nth-child(1) {
+      --color: #258da0;
+      --tilt: -0.6deg;
+    }
+
+    .word:nth-child(2) {
+      --color: #668d43;
+      --tilt: 0.5deg;
+    }
+
+    .word:nth-child(3) {
+      --color: #a84950;
+      --tilt: -0.4deg;
+    }
+
+    .word:nth-child(4) {
+      --color: #c17d35;
+      --tilt: 0.6deg;
+    }
+
+    .word:nth-child(5) {
+      --color: #d1b52e;
+      --tilt: -0.5deg;
+    }
+
+    /* BOTÃO */
+    .actions {
+      margin-top: 22px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 6px;
+
+      background: #252525;
+      color: white;
+
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn:hover {
+      background: #3a3a3a;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    @media (max-width: 360px) {
+      .wordgrid {
+        padding: 19px 12px 19px 8px;
+        gap: 10px;
+      }
+
+      .word {
+        min-height: 64px;
+      }
+
+      .word-label {
+        min-height: 62px;
+        font-size: 25px;
+      }
+
+      .num {
+        flex-basis: 25px;
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="app">
+
+    <div class="wordgrid" id="words" aria-live="polite"></div>
+
+    <div class="actions">
+      <button class="btn" id="generate">
+        Próxima carta
+      </button>
+    </div>
+
+  </main>
+
+  <script src="banco-palavras.js"></script>
+
+  <script>
+    // =====================================
+    // GERADOR DE CARTAS - SÓ UMA
+    // =====================================
+
+    let palavrasUtilizadas = new Set();
+    let categoriasAnteriores = new Set();
+
+    const areaPalavras = document.getElementById("words");
+    const botaoGerar = document.getElementById("generate");
+
+    // Embaralhamento
+    function embaralhar(lista) {
+      const copia = [...lista];
+
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+
+      return copia;
+    }
+
+    // Seleção de palavras
+    function selecionarPalavra(dificuldade, selecionadas) {
+
+      let candidatas = BANK.filter(palavra => {
+
+        const dificuldadeCorreta =
+          palavra[2] === dificuldade;
+
+        const aindaNaoSelecionada =
+          !selecionadas.some(item => item[0] === palavra[0]);
+
+        const naoRepetida =
+          !palavrasUtilizadas.has(palavra[0]);
+
+        return dificuldadeCorreta &&
+          aindaNaoSelecionada &&
+          naoRepetida;
+      });
+
+      // Quando as palavras inéditas daquela dificuldade acabam,
+      // permite reutilização sem repetir dentro da mesma carta.
+      if (candidatas.length === 0) {
+
+        candidatas = BANK.filter(palavra => {
+
+          return palavra[2] === dificuldade &&
+            !selecionadas.some(item => item[0] === palavra[0]);
+
+        });
+      }
+
+      if (candidatas.length === 0) {
+        return null;
+      }
+
+      // Prioriza categorias diferentes na mesma carta
+      // e reduz a repetição de categorias entre cartas.
+      const pontuadas = candidatas.map(palavra => {
+
+        let pontuacao = Math.random();
+
+        const mesmaCategoria = selecionadas.some(
+          item => item[1] === palavra[1]
+        );
+
+        if (mesmaCategoria) {
+          pontuacao -= 3;
+        }
+
+        if (categoriasAnteriores.has(palavra[1])) {
+          pontuacao -= 1;
+        }
+
+        return {
+          palavra,
+          pontuacao
+        };
+      });
+
+      pontuadas.sort((a, b) => b.pontuacao - a.pontuacao);
+
+      const melhores = pontuadas.slice(
+        0,
+        Math.min(5, pontuadas.length)
+      );
+
+      return melhores[
+        Math.floor(Math.random() * melhores.length)
+      ].palavra;
+    }
+
+    // Geração da carta
+    function gerarCarta() {
+
+      if (typeof BANK === "undefined" || !Array.isArray(BANK)) {
+        console.error("Não foi possível carregar banco-palavras.js.");
+        return;
+      }
+
+      const selecionadas = [];
+
+      const dificuldades = [
+        "Fácil",
+        "Fácil",
+        "Média",
+        "Média",
+        "Difícil"
+      ];
+
+      for (const dificuldade of dificuldades) {
+
+        const palavra = selecionarPalavra(
+          dificuldade,
+          selecionadas
+        );
+
+        if (!palavra) {
+          console.error(
+            "Não existem palavras suficientes para gerar a carta."
+          );
+          return;
+        }
+
+        selecionadas.push(palavra);
+      }
+
+      // Embaralha as cinco posições
+      const carta = embaralhar(selecionadas);
+
+      // Atualiza o histórico da sessão
+      carta.forEach(palavra => {
+        palavrasUtilizadas.add(palavra[0]);
+      });
+
+      categoriasAnteriores = new Set(
+        carta.map(palavra => palavra[1])
+      );
+
+      exibirCarta(carta);
+    }
+
+    // Exibição
+    function exibirCarta(carta) {
+
+      areaPalavras.innerHTML = "";
+
+      carta.forEach((palavra, indice) => {
+
+        const linha = document.createElement("div");
+        linha.className = "word";
+
+        const numero = document.createElement("span");
+        numero.className = "num";
+        numero.textContent = indice + 1;
+
+        const texto = document.createElement("span");
+        texto.className = "word-label";
+        texto.textContent = palavra[0];
+
+        linha.appendChild(numero);
+        linha.appendChild(texto);
+
+        areaPalavras.appendChild(linha);
+      });
+    }
+
+    // Botão
+    botaoGerar.addEventListener("click", gerarCarta);
+
+    // Primeira carta
+    gerarCarta();
+
+  </script>
+
+</body>
+</html>
