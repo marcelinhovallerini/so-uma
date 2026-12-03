@@ -1,0 +1,23 @@
+
+{
+  "name": "Só Uma",
+  "short_name": "Só Uma",
+  "description": "Jogo de cartas e palavras",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f1e8",
+  "theme_color": "#f5f1e8",
+  "icons": [
+    {
+      "src": "./icone.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icone.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
