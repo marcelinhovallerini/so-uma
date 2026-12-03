@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -31,85 +32,146 @@
       max-width: 390px;
     }
 
+    .screen {
+      width: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* IDENTIDADE */
+
+    .logo {
+      font-family: "Oswald", sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 2px;
+      color: #252525;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #777;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 35px;
+    }
+
+    /* TELA INICIAL */
+
+    .mode-title {
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 17px;
+      color: #333;
+    }
+
+    .mode-card {
+      width: 100%;
+      padding: 22px 20px;
+      margin-bottom: 14px;
+      background: #fdfdfb;
+      border: 1px solid #deddd8;
+      border-radius: 9px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,.08);
+    }
+
+    .mode-card h2 {
+      font-family: "Oswald", sans-serif;
+      font-size: 25px;
+      margin: 0 0 7px;
+      color: #252525;
+    }
+
+    .mode-card p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #666;
+      margin: 0;
+    }
+
+    .mode-detail {
+      display: block;
+      margin-top: 13px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #258da0;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
     /* CARTA */
+    
     .wordgrid {
       width: 100%;
-      padding: 25px 18px 25px 13px;
+      padding: 30px 18px 30px 13px;
       display: flex;
       flex-direction: column;
-      gap: 13px;
-
+      gap: 17px;
       background: #fdfdfb;
       border: 1px solid #deddd8;
       border-radius: 10px;
-
       box-shadow:
         0 2px 5px rgba(0, 0, 0, 0.04),
         0 12px 28px rgba(0, 0, 0, 0.07);
     }
 
-    /* CADA LINHA */
     .word {
       display: flex;
       align-items: center;
-      gap: 9px;
-      min-height: 72px;
+      gap: 10px;
+      min-height: 88px;
       transform: rotate(var(--tilt));
     }
 
-    /* NÚMEROS FORA DAS CAIXAS */
     .num {
-      flex: 0 0 28px;
+      flex: 0 0 32px;
       text-align: center;
-
       color: var(--color);
       font-family: "Oswald", sans-serif;
-      font-size: 32px;
+      font-size: 38px;
       font-weight: 700;
       line-height: 1;
-
       -webkit-text-stroke: 1px #282828;
       paint-order: stroke fill;
-
       text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.12);
     }
 
-    /* CAIXAS DAS PALAVRAS */
     .word-label {
       position: relative;
       flex: 1;
       min-width: 0;
-      min-height: 70px;
-
+      min-height: 86px;
       display: flex;
       align-items: center;
       justify-content: center;
-
-      padding: 7px 10px;
-
-      background: linear-gradient(
-        180deg,
-        #f7f7f4,
-        #eeeeea
-      );
-
+      padding: 8px 10px;
+      background: linear-gradient(180deg, #f7f7f4, #eeeeea);
       border: 3px solid var(--color);
-
       box-shadow:
         inset 0 0 0 2px #d2d2cc,
         0 2px 3px rgba(0, 0, 0, 0.16);
-
       color: #111;
-        font-family: "Oswald", sans-serif;
-        font-size: clamp(27px, 7vw, 34px);
-        font-weight: 700;
-        letter-spacing: -0.5px;
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(30px, 8vw, 39px);
+      font-weight: 700;
+      letter-spacing: -0.5px;
       line-height: 1.05;
       text-align: center;
       overflow-wrap: anywhere;
     }
 
-    /* CORES E PEQUENAS INCLINAÇÕES */
     .word:nth-child(1) {
       --color: #258da0;
       --tilt: -0.6deg;
@@ -135,8 +197,45 @@
       --tilt: -0.5deg;
     }
 
-    /* BOTÃO */
+    /* INFORMAÇÕES DA PARTIDA */
+
+    .game-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      color: #555;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: .5px;
+    }
+
+    .game-info strong {
+      color: #252525;
+      font-size: 16px;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: #deddd8;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: #258da0;
+      transition: width .2s;
+    }
+
+    /* BOTÕES */
+
     .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       margin-top: 22px;
     }
 
@@ -145,16 +244,13 @@
       min-height: 52px;
       border: none;
       border-radius: 6px;
-
       background: #252525;
       color: white;
-
       font-family: Arial, sans-serif;
       font-size: 16px;
       font-weight: 700;
-
       cursor: pointer;
-      transition: background 0.2s, transform 0.2s;
+      transition: background .2s, transform .2s;
     }
 
     .btn:hover {
@@ -162,225 +258,949 @@
     }
 
     .btn:active {
-      transform: scale(0.99);
+      transform: scale(.99);
     }
 
+    .btn-success {
+      background: #668d43;
+    }
+
+    .btn-success:hover {
+      background: #547638;
+    }
+
+    .btn-error {
+      background: #a84950;
+    }
+
+    .btn-error:hover {
+      background: #8d373e;
+    }
+
+    .btn-pass {
+      background: #777;
+    }
+
+    .btn-pass:hover {
+      background: #626262;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #555;
+      border: 1px solid #ccc;
+    }
+
+    .btn-secondary:hover {
+      background: #e8e6e0;
+    }
+
+    /* RESULTADO */
+
+    .result-card {
+      padding: 28px 22px;
+      background: #fdfdfb;
+      border: 1px solid #deddd8;
+      border-radius: 10px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.06);
+      text-align: center;
+    }
+
+    .result-label {
+      color: #777;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .result-score {
+      font-family: "Oswald", sans-serif;
+      font-size: 78px;
+      line-height: 1.2;
+      color: #258da0;
+      margin: 10px 0;
+    }
+
+    .result-score small {
+      font-size: 25px;
+      color: #999;
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 25px;
+    }
+
+    .stat {
+      padding: 14px 5px;
+      background: #f2f0eb;
+      border-radius: 7px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 23px;
+      margin-bottom: 5px;
+      color: #252525;
+    }
+
+    .stat span {
+      font-size: 10px;
+      color: #777;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .result-message {
+      margin-top: 22px;
+      color: #666;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* TELA DE PREPARAÇÃO */
+
+    .reveal-screen {
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #fdfdfb;
+      border: 1px solid #deddd8;
+      border-radius: 10px;
+      padding: 30px 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.06);
+    }
+
+    .reveal-title {
+      font-family: "Oswald", sans-serif;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .countdown {
+      font-family: "Oswald", sans-serif;
+      font-size: 100px;
+      color: #258da0;
+      line-height: 1.2;
+    }
+
+    .result-stats:has(.stat:nth-child(2):last-child) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .game-info,
+    .progress-track {
+      transition: opacity .2s;
+    }
+    
     @media (max-width: 360px) {
       .wordgrid {
-        padding: 19px 12px 19px 8px;
-        gap: 10px;
+        padding: 24px 12px 24px 8px;
+        gap: 13px;
       }
 
       .word {
-        min-height: 64px;
+        min-height: 76px;
       }
 
       .word-label {
-        min-height: 62px;
-        font-size: 25px;
+        min-height: 74px;
+        font-size: 29px;
       }
 
       .num {
-        flex-basis: 25px;
-        font-size: 29px;
+        flex-basis: 27px;
+        font-size: 33px;
       }
     }
+
   </style>
 </head>
 
 <body>
 
-  <main class="app">
+<main class="app">
 
-    <div class="wordgrid" id="words" aria-live="polite"></div>
+  <!-- TELA INICIAL -->
 
-    <div class="actions">
-      <button class="btn" id="generate">
-        Próxima carta
+  <section id="home" class="screen">
+
+    <div class="logo">SÓ UMA</div>
+
+    <button class="mode-card" id="classicMode">
+      <h2>CLÁSSICO</h2>
+      <p>
+        Uma partida de 13 cartas. Cada erro elimina
+        também a próxima carta. Trabalhem juntos
+        para alcançar a maior pontuação!
+      </p>
+      <span class="mode-detail">13 cartas · Pontuação de 0 a 13</span>
+    </button>
+
+    <button class="mode-card" id="freeMode">
+      <h2>LIVRE</h2>
+      <p>
+        Jogue sem limite de cartas. Registre seus
+        acertos e erros e continue até decidir
+        encerrar a partida.
+      </p>
+      <span class="mode-detail">Sem limite · Jogue no seu ritmo</span>
+    </button>
+
+  </section>
+
+
+  <!-- TELA DE JOGO -->
+
+  <section id="game" class="screen hidden">
+
+    <div class="game-info">
+      <span id="modeName">CLÁSSICO</span>
+      <span id="counter">CARTA 1 / 13</span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <div id="revealScreen" class="reveal-screen">
+      <div class="reveal-title">NOVA CARTA</div>
+
+      <div id="countdown" class="countdown hidden">3</div>
+
+      <button class="btn" id="revealButton">
+        Revelar
       </button>
     </div>
 
-  </main>
+    <div class="wordgrid" id="words" aria-live="polite"></div>
 
-  <script src="banco-palavras.js"></script>
+    <!-- BOTÕES DO CLÁSSICO -->
 
-  <script>
-    // =====================================
-    // GERADOR DE CARTAS - SÓ UMA
-    // =====================================
+    <div class="actions" id="classicActions">
 
-    let palavrasUtilizadas = new Set();
-    let categoriasAnteriores = new Set();
+      <button class="btn btn-success" id="correctClassic">
+        Acertou
+      </button>
 
-    const areaPalavras = document.getElementById("words");
-    const botaoGerar = document.getElementById("generate");
+      <button class="btn btn-error" id="wrongClassic">
+        Errou
+      </button>
 
-    // Embaralhamento
-    function embaralhar(lista) {
-      const copia = [...lista];
+      <button class="btn btn-pass" id="passClassic">
+        Passou
+      </button>
 
-      for (let i = copia.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+    </div>
 
-        [copia[i], copia[j]] = [copia[j], copia[i]];
-      }
+    <!-- BOTÕES DO LIVRE -->
 
-      return copia;
+    <div class="actions hidden" id="freeActions">
+
+      <button class="btn btn-success" id="correctFree">
+        Acertou
+      </button>
+
+      <button class="btn btn-error" id="wrongFree">
+        Errou
+      </button>
+
+      <button class="btn btn-secondary" id="finishFree">
+        Finalizar partida
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- TELA DE RESULTADO -->
+
+  <section id="result" class="screen hidden">
+
+    <div class="logo">SÓ UMA</div>
+    <div class="subtitle" id="resultMode">RESULTADO DA PARTIDA</div>
+
+    <div class="result-card">
+
+      <div class="result-label" id="scoreLabel">
+        PONTUAÇÃO FINAL
+      </div>
+
+      <div class="result-score" id="score">
+        0<small> / 13</small>
+      </div>
+
+      <div class="result-stats">
+
+        <div class="stat">
+          <strong id="totalCorrect">0</strong>
+          <span>Acertos</span>
+        </div>
+
+        <div class="stat">
+          <strong id="totalWrong">0</strong>
+          <span>Erros</span>
+        </div>
+
+        <div class="stat">
+          <strong id="totalPassed">0</strong>
+          <span>Passadas</span>
+        </div>
+
+      </div>
+
+      <div class="result-message" id="resultMessage"></div>
+
+    </div>
+
+    <div class="actions">
+
+      <button class="btn" id="playAgain">
+        Jogar novamente
+      </button>
+
+      <button class="btn btn-secondary" id="backHome">
+        Voltar ao início
+      </button>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<script src="banco-palavras.js"></script>
+
+<script>
+
+// =====================================
+// CONFIGURAÇÕES E ESTADO
+// =====================================
+
+const areaPalavras = document.getElementById("words");
+
+let modo = "";
+let cartas = [];
+let indiceAtual = 0;
+
+let acertos = 0;
+let erros = 0;
+let passadas = 0;
+
+let palavrasUtilizadas = new Set();
+let categoriasAnteriores = new Set();
+
+const TOTAL_CLASSICO = 13;
+
+let intervaloRevelacao = null;
+let cartaRevelada = false;
+
+// =====================================
+// EMBARALHAMENTO
+// =====================================
+
+function embaralhar(lista) {
+
+  const copia = [...lista];
+
+  for (let i = copia.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+
+  }
+
+  return copia;
+}
+
+
+// =====================================
+// SELEÇÃO DE PALAVRAS
+// =====================================
+
+function selecionarPalavra(dificuldade, selecionadas) {
+
+  let candidatas = BANK.filter(palavra => {
+
+    const dificuldadeCorreta =
+      palavra[2] === dificuldade;
+
+    const aindaNaoSelecionada =
+      !selecionadas.some(item => item[0] === palavra[0]);
+
+    const naoRepetida =
+      !palavrasUtilizadas.has(palavra[0]);
+
+    return dificuldadeCorreta &&
+      aindaNaoSelecionada &&
+      naoRepetida;
+
+  });
+
+  // Permite reutilizar palavras quando necessário
+
+  if (candidatas.length === 0) {
+
+    candidatas = BANK.filter(palavra => {
+
+      return palavra[2] === dificuldade &&
+        !selecionadas.some(item => item[0] === palavra[0]);
+
+    });
+
+  }
+
+  if (candidatas.length === 0) {
+    return null;
+  }
+
+  // Prioriza categorias diferentes
+
+  const pontuadas = candidatas.map(palavra => {
+
+    let pontuacao = Math.random();
+
+    const mesmaCategoria = selecionadas.some(
+      item => item[1] === palavra[1]
+    );
+
+    if (mesmaCategoria) {
+      pontuacao -= 3;
     }
 
-    // Seleção de palavras
-    function selecionarPalavra(dificuldade, selecionadas) {
-
-      let candidatas = BANK.filter(palavra => {
-
-        const dificuldadeCorreta =
-          palavra[2] === dificuldade;
-
-        const aindaNaoSelecionada =
-          !selecionadas.some(item => item[0] === palavra[0]);
-
-        const naoRepetida =
-          !palavrasUtilizadas.has(palavra[0]);
-
-        return dificuldadeCorreta &&
-          aindaNaoSelecionada &&
-          naoRepetida;
-      });
-
-      // Quando as palavras inéditas daquela dificuldade acabam,
-      // permite reutilização sem repetir dentro da mesma carta.
-      if (candidatas.length === 0) {
-
-        candidatas = BANK.filter(palavra => {
-
-          return palavra[2] === dificuldade &&
-            !selecionadas.some(item => item[0] === palavra[0]);
-
-        });
-      }
-
-      if (candidatas.length === 0) {
-        return null;
-      }
-
-      // Prioriza categorias diferentes na mesma carta
-      // e reduz a repetição de categorias entre cartas.
-      const pontuadas = candidatas.map(palavra => {
-
-        let pontuacao = Math.random();
-
-        const mesmaCategoria = selecionadas.some(
-          item => item[1] === palavra[1]
-        );
-
-        if (mesmaCategoria) {
-          pontuacao -= 3;
-        }
-
-        if (categoriasAnteriores.has(palavra[1])) {
-          pontuacao -= 1;
-        }
-
-        return {
-          palavra,
-          pontuacao
-        };
-      });
-
-      pontuadas.sort((a, b) => b.pontuacao - a.pontuacao);
-
-      const melhores = pontuadas.slice(
-        0,
-        Math.min(5, pontuadas.length)
-      );
-
-      return melhores[
-        Math.floor(Math.random() * melhores.length)
-      ].palavra;
+    if (categoriasAnteriores.has(palavra[1])) {
+      pontuacao -= 1;
     }
 
-    // Geração da carta
-    function gerarCarta() {
+    return {
+      palavra,
+      pontuacao
+    };
 
-      if (typeof BANK === "undefined" || !Array.isArray(BANK)) {
-        console.error("Não foi possível carregar banco-palavras.js.");
-        return;
-      }
+  });
 
-      const selecionadas = [];
+  pontuadas.sort((a, b) => b.pontuacao - a.pontuacao);
 
-      const dificuldades = [
-        "Fácil",
-        "Fácil",
-        "Média",
-        "Média",
-        "Difícil"
-      ];
+  const melhores = pontuadas.slice(
+    0,
+    Math.min(5, pontuadas.length)
+  );
 
-      for (const dificuldade of dificuldades) {
+  return melhores[
+    Math.floor(Math.random() * melhores.length)
+  ].palavra;
 
-        const palavra = selecionarPalavra(
-          dificuldade,
-          selecionadas
-        );
+}
 
-        if (!palavra) {
-          console.error(
-            "Não existem palavras suficientes para gerar a carta."
-          );
-          return;
-        }
 
-        selecionadas.push(palavra);
-      }
+// =====================================
+// GERAÇÃO DE CARTAS
+// =====================================
 
-      // Embaralha as cinco posições
-      const carta = embaralhar(selecionadas);
+function gerarCarta() {
 
-      // Atualiza o histórico da sessão
-      carta.forEach(palavra => {
-        palavrasUtilizadas.add(palavra[0]);
-      });
+  if (typeof BANK === "undefined" || !Array.isArray(BANK)) {
+    alert("Não foi possível carregar banco-palavras.js.");
+    return null;
+  }
 
-      categoriasAnteriores = new Set(
-        carta.map(palavra => palavra[1])
-      );
+  const selecionadas = [];
 
-      exibirCarta(carta);
+  const dificuldades = [
+    "Fácil",
+    "Fácil",
+    "Média",
+    "Média",
+    "Difícil"
+  ];
+
+  for (const dificuldade of dificuldades) {
+
+    const palavra = selecionarPalavra(
+      dificuldade,
+      selecionadas
+    );
+
+    if (!palavra) {
+
+      alert("Não existem palavras suficientes para gerar a carta.");
+      return null;
+
     }
 
-    // Exibição
-    function exibirCarta(carta) {
+    selecionadas.push(palavra);
 
-      areaPalavras.innerHTML = "";
+  }
 
-      carta.forEach((palavra, indice) => {
+  const carta = embaralhar(selecionadas);
 
-        const linha = document.createElement("div");
-        linha.className = "word";
+  // Atualiza o histórico da sessão
 
-        const numero = document.createElement("span");
-        numero.className = "num";
-        numero.textContent = indice + 1;
+  carta.forEach(palavra => {
+    palavrasUtilizadas.add(palavra[0]);
+  });
 
-        const texto = document.createElement("span");
-        texto.className = "word-label";
-        texto.textContent = palavra[0];
+  categoriasAnteriores = new Set(
+    carta.map(palavra => palavra[1])
+  );
 
-        linha.appendChild(numero);
-        linha.appendChild(texto);
+  return carta;
 
-        areaPalavras.appendChild(linha);
-      });
+}
+
+
+// =====================================
+// INICIALIZAÇÃO DE PARTIDA
+// =====================================
+
+function iniciarPartida(novoModo) {
+
+  modo = novoModo;
+
+  indiceAtual = 0;
+
+  acertos = 0;
+  erros = 0;
+  passadas = 0;
+
+  palavrasUtilizadas = new Set();
+  categoriasAnteriores = new Set();
+
+  cartas = [];
+
+  if (modo === "classico") {
+
+    // Sorteia as 13 cartas no início da partida
+
+    for (let i = 0; i < TOTAL_CLASSICO; i++) {
+
+      const carta = gerarCarta();
+
+      if (!carta) return;
+
+      cartas.push(carta);
+
     }
 
-    // Botão
-    botaoGerar.addEventListener("click", gerarCarta);
+  } else {
 
-    // Primeira carta
-    gerarCarta();
+    // No modo livre, começa com uma carta
 
-  </script>
+    const carta = gerarCarta();
+
+    if (!carta) return;
+
+    cartas.push(carta);
+
+  }
+
+  mostrarTela("game");
+
+  document.getElementById("modeName").textContent =
+    modo === "classico" ? "CLÁSSICO" : "LIVRE";
+
+  document.getElementById("classicActions").classList.toggle(
+    "hidden", modo !== "classico"
+  );
+
+  document.getElementById("freeActions").classList.toggle(
+    "hidden", modo !== "livre"
+  );
+
+  exibirCartaAtual();
+
+}
+
+
+// =====================================
+// NAVEGAÇÃO ENTRE TELAS
+// =====================================
+
+function mostrarTela(tela) {
+
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("result").classList.add("hidden");
+
+  document.getElementById(tela).classList.remove("hidden");
+
+}
+
+
+// =====================================
+// EXIBIÇÃO DA CARTA
+// =====================================
+
+function exibirCarta(carta) {
+
+  areaPalavras.innerHTML = "";
+
+  carta.forEach((palavra, indice) => {
+
+    const linha = document.createElement("div");
+    linha.className = "word";
+
+    const numero = document.createElement("span");
+    numero.className = "num";
+    numero.textContent = indice + 1;
+
+    const texto = document.createElement("span");
+    texto.className = "word-label";
+    texto.textContent = palavra[0];
+
+    linha.appendChild(numero);
+    linha.appendChild(texto);
+
+    areaPalavras.appendChild(linha);
+
+  });
+
+}
+
+
+// =====================================
+// ATUALIZAÇÃO DA PARTIDA
+// =====================================
+
+function exibirCartaAtual() {
+
+  // Cancela qualquer contagem anterior
+  if (intervaloRevelacao !== null) {
+    clearInterval(intervaloRevelacao);
+    intervaloRevelacao = null;
+  }
+
+  cartaRevelada = false;
+
+  if (indiceAtual >= cartas.length) {
+
+    if (modo === "classico") {
+      finalizarPartida();
+      return;
+    }
+
+    const novaCarta = gerarCarta();
+
+    if (!novaCarta) {
+      finalizarPartida();
+      return;
+    }
+
+    cartas.push(novaCarta);
+  }
+
+  atualizarInformacoes();
+
+  // Esconde a carta
+  areaPalavras.classList.add("hidden");
+
+  // Esconde os botões de resposta
+  document.getElementById("classicActions").classList.add("hidden");
+  document.getElementById("freeActions").classList.add("hidden");
+
+  // Mostra novamente as informações na preparação da próxima carta
+  document.querySelector(".game-info").classList.remove("hidden");
+  document.querySelector(".progress-track").classList.remove("hidden");
+
+  // Mostra a tela de revelação
+  document.getElementById("revealScreen").classList.remove("hidden");
+
+  document.getElementById("revealButton").classList.remove("hidden");
+  document.getElementById("countdown").classList.add("hidden");
+}
+
+function iniciarRevelacao() {
+
+  // Impede iniciar duas contagens
+  if (intervaloRevelacao !== null || cartaRevelada) {
+    return;
+  }
+
+  const botao = document.getElementById("revealButton");
+  const contador = document.getElementById("countdown");
+
+  botao.classList.add("hidden");
+  contador.classList.remove("hidden");
+
+  let tempo = 3;
+  contador.textContent = tempo;
+
+  intervaloRevelacao = setInterval(() => {
+
+    tempo--;
+
+    if (tempo > 0) {
+
+      contador.textContent = tempo;
+
+    } else {
+
+      clearInterval(intervaloRevelacao);
+      intervaloRevelacao = null;
+
+      // Revela a carta
+      document.getElementById("revealScreen").classList.add("hidden");
+
+      // Esconde informações e barra de progresso
+      document.querySelector(".game-info").classList.add("hidden");
+      document.querySelector(".progress-track").classList.add("hidden");
+
+      areaPalavras.classList.remove("hidden");
+
+      exibirCarta(cartas[indiceAtual]);
+
+      cartaRevelada = true;
+
+      // Mostra os botões correspondentes ao modo
+      if (modo === "classico") {
+        document.getElementById("classicActions").classList.remove("hidden");
+      } else {
+        document.getElementById("freeActions").classList.remove("hidden");
+      }
+
+    }
+
+  }, 1000);
+}
+
+document.getElementById("revealButton").addEventListener(
+  "click", iniciarRevelacao
+);
+
+function atualizarInformacoes() {
+
+  const contador = document.getElementById("counter");
+  const progresso = document.getElementById("progress");
+
+  if (modo === "classico") {
+
+    contador.textContent =
+      `CARTA ${indiceAtual + 1} / ${TOTAL_CLASSICO}`;
+
+    progresso.style.width =
+      `${(indiceAtual / TOTAL_CLASSICO) * 100}%`;
+
+  } else {
+
+    contador.textContent =
+      `CARTA ${indiceAtual + 1}`;
+
+    progresso.style.width = "100%";
+
+  }
+
+}
+
+
+// =====================================
+// MODO CLÁSSICO
+// =====================================
+
+// Acerto: soma ponto e avança uma carta
+
+function acertarClassico() {
+
+  if (!cartaRevelada) return;
+
+  acertos++;
+  indiceAtual++;
+
+  exibirCartaAtual();
+}
+
+function errarClassico() {
+
+  if (!cartaRevelada) return;
+
+  erros++;
+  indiceAtual += 2;
+
+  exibirCartaAtual();
+}
+
+function passarClassico() {
+
+  if (!cartaRevelada) return;
+
+  passadas++;
+  indiceAtual++;
+
+  exibirCartaAtual();
+}
+
+
+// =====================================
+// MODO LIVRE
+// =====================================
+
+// Acerto: registra e avança uma carta
+
+function acertarLivre() {
+
+  if (!cartaRevelada) return;
+
+  acertos++;
+  indiceAtual++;
+
+  exibirCartaAtual();
+}
+
+function errarLivre() {
+
+  if (!cartaRevelada) return;
+
+  erros++;
+  indiceAtual++;
+
+  exibirCartaAtual();
+}
+
+
+// =====================================
+// FINALIZAÇÃO
+// =====================================
+
+
+function finalizarPartida() {
+
+  if (intervaloRevelacao !== null) {
+    clearInterval(intervaloRevelacao);
+    intervaloRevelacao = null;
+  }
+
+  cartaRevelada = false;
+
+  mostrarTela("result");
+
+  document.getElementById("resultMode").textContent =
+    modo === "classico"
+      ? "MODO CLÁSSICO"
+      : "MODO LIVRE";
+
+  const score = document.getElementById("score");
+  const scoreLabel = document.getElementById("scoreLabel");
+  const mensagem = document.getElementById("resultMessage");
+  const estatisticas = document.querySelector(".result-stats");
+
+  if (modo === "livre") {
+
+    const total = acertos + erros;
+
+    const porcentagem = total > 0
+      ? Math.round((acertos / total) * 100)
+      : 0;
+
+    scoreLabel.textContent = "APROVEITAMENTO";
+    score.innerHTML = `${porcentagem}<small>%</small>`;
+
+    mensagem.textContent =
+      `Você acertou ${acertos} de ${total} cartas.`;
+
+    estatisticas.innerHTML = `
+      <div class="stat">
+        <strong>${acertos}</strong>
+        <span>Acertos</span>
+      </div>
+
+      <div class="stat">
+        <strong>${erros}</strong>
+        <span>Erros</span>
+      </div>
+    `;
+
+  } else {
+
+    scoreLabel.textContent = "PONTUAÇÃO FINAL";
+    score.innerHTML = `${acertos}<small> / 13</small>`;
+
+    mensagem.textContent =
+      `Fim de jogo! Vocês conseguiram ${acertos} acertos em 13 cartas.`;
+
+    estatisticas.innerHTML = `
+      <div class="stat">
+        <strong>${acertos}</strong>
+        <span>Acertos</span>
+      </div>
+
+      <div class="stat">
+        <strong>${erros}</strong>
+        <span>Erros</span>
+      </div>
+
+      <div class="stat">
+        <strong>${passadas}</strong>
+        <span>Passadas</span>
+      </div>
+    `;
+  }
+}
+
+
+
+// =====================================
+// EVENTOS
+// =====================================
+
+// Escolha de modo
+
+document.getElementById("classicMode").addEventListener(
+  "click", () => iniciarPartida("classico")
+);
+
+document.getElementById("freeMode").addEventListener(
+  "click", () => iniciarPartida("livre")
+);
+
+
+// Clássico
+
+document.getElementById("correctClassic").addEventListener(
+  "click", acertarClassico
+);
+
+document.getElementById("wrongClassic").addEventListener(
+  "click", errarClassico
+);
+
+document.getElementById("passClassic").addEventListener(
+  "click", passarClassico
+);
+
+
+// Livre
+
+document.getElementById("correctFree").addEventListener(
+  "click", acertarLivre
+);
+
+document.getElementById("wrongFree").addEventListener(
+  "click", errarLivre
+);
+
+document.getElementById("finishFree").addEventListener(
+  "click", finalizarPartida
+);
+
+
+// Resultado
+
+document.getElementById("playAgain").addEventListener(
+  "click", () => iniciarPartida(modo)
+);
+
+document.getElementById("backHome").addEventListener(
+  "click", () => mostrarTela("home")
+);
+
+</script>
 
 </body>
 </html>
